@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+
+{% block title %}Sales Insights — Customer Purchase System{% endblock %}
+
+{% block styles %}
+
+<style>
+
+.sales-title{
+font-size:26px;
+font-weight:700;
+color:#38bdf8;
+margin-bottom:10px;
+}
+
+.sales-grid{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:20px;
+margin-top:20px;
+}
+
+.funnel-box{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+}
+
+.funnel-stage{
+height:38px;
+margin:8px auto;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:14px;
+border-radius:6px;
+}
+
+.stage1{width:90%;background:#22c55e}
+.stage2{width:80%;background:#3b82f6}
+.stage3{width:65%;background:#6366f1}
+.stage4{width:50%;background:#ec4899}
+.stage5{width:40%;background:#f97316}
+.stage6{width:30%;background:#facc15}
+
+.target-box{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+text-align:center;
+}
+
+.target-value{
+font-size:28px;
+font-weight:700;
+color:#22c55e;
+margin-top:10px;
+}
+
+.chart-box{
+margin-top:25px;
+}
+
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<h2 class="sales-title" data-aos="fade-down">
+Sales Insights Dashboard
+</h2>
+
+<p style="color:var(--muted)">
+Advanced analytics for sales growth and marketing performance.
+</p>
+
+<!-- KPI Cards -->
+
+<div class="kpi-row">
+
+<div class="kpi" data-aos="zoom-in">
+<h3>Total Revenue</h3>
+<p>$8.01M</p>
+</div>
+
+<div class="kpi" data-aos="zoom-in">
+<h3>Deals in Pipeline</h3>
+<p>496</p>
+</div>
+
+<div class="kpi" data-aos="zoom-in">
+<h3>Won Deals</h3>
+<p>198</p>
+</div>
+
+<div class="kpi" data-aos="zoom-in">
+<h3>Conversion Rate</h3>
+<p>69%</p>
+</div>
+
+</div>
+
+<div class="sales-grid">
+
+<!-- Funnel Pipeline -->
+
+<div class="funnel-box" data-aos="fade-right">
+
+<h3>Sales Pipeline</h3>
+
+<div class="funnel-stage stage1">Qualification — $7.3M</div>
+<div class="funnel-stage stage2">Needs Analysis — $6.3M</div>
+<div class="funnel-stage stage3">Prospect — $5.9M</div>
+<div class="funnel-stage stage4">Initial Offer — $4.5M</div>
+<div class="funnel-stage stage5">Negotiation — $3.0M</div>
+<div class="funnel-stage stage6">Final Deal — $2.4M</div>
+
+</div>
+
+<!-- Target Chart -->
+
+<div class="target-box" data-aos="fade-left">
+
+<h3>Sales Target</h3>
+
+<canvas id="targetChart" height="200"></canvas>
+
+<div class="target-value">$8.01M</div>
+
+<p style="color:var(--muted)">Current Revenue</p>
+
+</div>
+
+</div>
+
+<div class="chart-box card" data-aos="fade-up">
+
+<h3>Sales Trend Forecast</h3>
+
+<canvas id="trendChart"></canvas>
+
+</div>
+
+<a href="/dashboard" style="display:inline-block;margin-top:20px;color:#38bdf8;text-decoration:none">
+← Back to Dashboard
+</a>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+/* Sales Trend Chart */
+
+const trend=document.getElementById("trendChart")
+
+new Chart(trend,{
+type:'line',
+data:{
+labels:['Dec','Jan','Feb','Mar','Apr','May','Jun'],
+datasets:[
+{
+label:'Revenue',
+data:[230000,490000,230000,620000,650000,870000,1100000],
+borderColor:'#38bdf8',
+backgroundColor:'rgba(56,189,248,0.2)',
+fill:true,
+tension:0.4
+}
+]
+},
+options:{
+plugins:{legend:{labels:{color:'#fff'}}},
+scales:{
+x:{ticks:{color:'#94a3b8'}},
+y:{ticks:{color:'#94a3b8'}}
+}
+}
+})
+
+/* Target Chart */
+
+const target=document.getElementById("targetChart")
+
+new Chart(target,{
+type:'doughnut',
+data:{
+labels:['Achieved','Remaining'],
+datasets:[
+{
+data:[8.01,23.88],
+backgroundColor:['#22c55e','#334155']
+}
+]
+},
+options:{
+plugins:{legend:{labels:{color:'#fff'}}}
+}
+})
+
+</script>
+
+{% endblock %}

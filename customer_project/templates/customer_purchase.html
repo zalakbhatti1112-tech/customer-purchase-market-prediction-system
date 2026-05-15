@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Customer Purchases — Customer Purchase System{% endblock %}
+
+{% block content %}
+  <h2 style="margin-top:0">Customer Purchases</h2>
+  <p style="color:var(--muted)">List of purchases (from uploaded CSV or sample data)</p>
+
+  <div style="overflow:auto;margin-top:10px" class="card">
+	<table style="width:100%;border-collapse:collapse">
+	  <thead>
+		<tr style="text-align:left;color:var(--muted)">
+		  {# if rows are dicts, use their keys as headers, otherwise show generic headers #}
+		  {% if customers and customers[0] is mapping %}
+		    {% for k in customers[0].keys() %}
+		      <th style="padding:10px 8px">{{ k }}</th>
+		    {% endfor %}
+		  {% else %}
+		    <th style="padding:10px 8px">Name</th>
+		    <th style="padding:10px 8px">Age</th>
+		    <th style="padding:10px 8px">Product</th>
+		    <th style="padding:10px 8px">Amount</th>
+		  {% endif %}
+		</tr>
+	  </thead>
+			<tbody>
+				{% if customers %}
+					{% if customers[0] is mapping %}
+						{% for row in customers %}
+							<tr>
+								{% for k in customers[0].keys() %}
+									<td style="padding:10px 8px">{{ row[k] }}</td>
+								{% endfor %}
+							</tr>
+						{% endfor %}
+					{% else %}
+						{% for c in customers %}
+							<tr>
+								<td style="padding:10px 8px">{{ c[0] }}</td>
+								<td style="padding:10px 8px">{{ c[1] }}</td>
+								<td style="padding:10px 8px">{{ c[2] }}</td>
+								<td style="padding:10px 8px">{{ c[3] }}</td>
+							</tr>
+						{% endfor %}
+					{% endif %}
+				{% else %}
+					<tr><td style="padding:10px 8px">Rahul</td><td style="padding:10px 8px">30</td><td style="padding:10px 8px">Laptop</td><td style="padding:10px 8px">50000</td></tr>
+					<tr><td style="padding:10px 8px">Priya</td><td style="padding:10px 8px">26</td><td style="padding:10px 8px">Mobile</td><td style="padding:10px 8px">20000</td></tr>
+				{% endif %}
+	  </tbody>
+	</table>
+  </div>
+{% endblock %}

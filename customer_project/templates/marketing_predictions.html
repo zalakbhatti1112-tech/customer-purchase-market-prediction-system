@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+
+{% block title %}Marketing Predictions — Customer Purchase System{% endblock %}
+
+{% block styles %}
+
+<style>
+
+.pred-title{
+font-size:26px;
+font-weight:700;
+color:#38bdf8;
+margin-bottom:10px;
+}
+
+.pred-grid{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:20px;
+margin-top:20px;
+}
+
+.pred-card{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.pred-card h3{
+margin-top:0;
+color:#38bdf8;
+}
+
+.lead-item{
+display:flex;
+justify-content:space-between;
+padding:10px;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.lead-score{
+font-weight:700;
+color:#22c55e;
+}
+
+.ml-stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:16px;
+margin-top:18px;
+}
+
+.stat-box{
+background:#1e293b;
+padding:16px;
+border-radius:10px;
+text-align:center;
+}
+
+.stat-box h4{
+margin:0;
+font-size:14px;
+color:#94a3b8;
+}
+
+.stat-box p{
+margin-top:6px;
+font-size:22px;
+font-weight:700;
+color:#38bdf8;
+}
+
+.chart-box{
+margin-top:25px;
+}
+
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<h2 class="pred-title" data-aos="fade-down">
+Marketing Predictions
+</h2>
+
+<p style="color:var(--muted)">
+AI-based analysis of customer conversion probability and marketing performance.
+</p>
+
+<!-- ML Analytics Stats -->
+
+<div class="ml-stats">
+
+<div class="stat-box" data-aos="zoom-in">
+<h4>Predicted Conversion</h4>
+<p>72%</p>
+</div>
+
+<div class="stat-box" data-aos="zoom-in">
+<h4>High Value Leads</h4>
+<p>{{ top_leads|length }}</p>
+</div>
+
+<div class="stat-box" data-aos="zoom-in">
+<h4>Model Accuracy</h4>
+<p>87%</p>
+</div>
+
+</div>
+
+<div class="pred-grid">
+
+<!-- Conversion Forecast Chart -->
+
+<div class="pred-card" data-aos="fade-up">
+
+<h3>Conversion Forecast</h3>
+
+<canvas id="predChart"></canvas>
+
+</div>
+
+<!-- Top Leads Panel -->
+
+<div class="pred-card" data-aos="fade-left">
+
+<h3>Top Leads</h3>
+
+{% if top_leads and top_leads|length > 0 %}
+
+{% for l in top_leads %}
+
+<div class="lead-item">
+<div>{{ l.name }}</div>
+<div class="lead-score">{{ l.score }}%</div>
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div>No leads available</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<div class="chart-box card" data-aos="fade-up">
+
+<h3>Customer Purchase Probability</h3>
+
+<canvas id="probChart"></canvas>
+
+</div>
+
+<a href="/dashboard" style="display:inline-block;margin-top:20px;color:#38bdf8;text-decoration:none">
+← Back to Dashboard
+</a>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+const labels={{ labels|tojson | safe }};
+const values={{ values|tojson | safe }};
+
+/* Conversion Forecast */
+
+const ctx=document.getElementById("predChart")
+
+new Chart(ctx,{
+type:'line',
+data:{
+labels:labels,
+datasets:[
+{
+label:'Predicted Conversions',
+data:values,
+borderColor:'#38bdf8',
+backgroundColor:'rgba(56,189,248,0.2)',
+fill:true,
+tension:0.4
+}
+]
+},
+options:{
+plugins:{legend:{labels:{color:'#fff'}}},
+scales:{
+x:{ticks:{color:'#94a3b8'}},
+y:{ticks:{color:'#94a3b8'}}
+}
+}
+})
+
+/* Purchase Probability Chart */
+
+const prob=document.getElementById("probChart")
+
+new Chart(prob,{
+type:'bar',
+data:{
+labels:['Low','Medium','High'],
+datasets:[
+{
+label:'Purchase Probability',
+data:[20,45,80],
+backgroundColor:['#ef4444','#facc15','#22c55e']
+}
+]
+},
+options:{
+plugins:{legend:{labels:{color:'#fff'}}},
+scales:{
+x:{ticks:{color:'#94a3b8'}},
+y:{ticks:{color:'#94a3b8'}}
+}
+}
+})
+
+</script>
+
+{% endblock %}

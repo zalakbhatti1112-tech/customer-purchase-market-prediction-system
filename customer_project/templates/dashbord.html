@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f0efff, #d9d4ff);
+  margin:0;
+  padding:40px;
+  text-align:center;
+}
+
+h1 {
+  color: #6c63ff;
+  margin-bottom: 20px;
+  animation: fadeInDown 1s ease forwards;
+}
+
+@keyframes fadeInDown {
+  from {opacity:0; transform: translateY(-20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+button.logout-btn {
+  background: #6c63ff;
+  border: none;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: linear-gradient(135deg,#6c63ff,#9c8aff);
+  color:white;
+  width:250px;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(108,99,255,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor:pointer;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow:0 25px 40px rgba(108,99,255,0.6);
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 id="welcome">Welcome</h1>
+
+<button class="logout-btn" onclick="logout()">Logout</button>
+
+<div class="cards">
+
+<div class="card" onclick="openPurchases()">
+<h2>Customer Purchases</h2>
+<p>Track recent purchases and trends.</p>
+</div>
+
+<div class="card" onclick="openMarketing()">
+<h2>Marketing Predictions</h2>
+<p>Analyze and forecast customer behavior.</p>
+</div>
+
+<div class="card" onclick="openSales()">
+<h2>Sales Insights</h2>
+<p>Check strategies for increasing sales.</p>
+</div>
+
+</div>
+
+<script>
+
+const username = localStorage.getItem("username")
+
+if(username){
+document.getElementById("welcome").innerText="Welcome "+username
+}
+else{
+window.location.href="login.html"
+}
+
+function logout(){
+localStorage.removeItem("username")
+window.location.href="login.html"
+}
+
+function openPurchases(){
+window.location.href="purchase.html"
+}
+
+function openMarketing(){
+window.location.href="marketing.html"
+}
+
+function openSales(){
+window.location.href="sales.html"
+}
+
+</script>
+
+</body>
+</html>

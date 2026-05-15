@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Register — Customer Purchase System{% endblock %}
+
+{% block content %}
+  <div style="max-width:520px">
+    <h2 style="margin-top:0">Create an account</h2>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div style="margin-bottom:10px;color:#7a0b3a">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+    <form action="/register" method="post" class="card" style="display:flex;flex-direction:column;gap:10px">
+      <label>Username</label>
+      <input type="text" name="username" required style="padding:10px;border-radius:8px;border:1px solid #eee">
+      <label>Password</label>
+      <input type="password" name="password" required style="padding:10px;border-radius:8px;border:1px solid #eee">
+      <div style="display:flex;gap:12px;justify-content:flex-end">
+        <button type="submit" style="background:var(--accent);color:#fff;padding:8px 12px;border-radius:8px;border:none">Create</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+

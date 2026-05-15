@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Login — Customer Purchase System{% endblock %}
+
+{% block styles %}
+<style>
+  .login-wrap{display:flex;justify-content:center;padding:28px}
+  .login-card{display:flex;width:820px;border-radius:14px;overflow:hidden}
+  .login-card .panel{flex:1;padding:30px;background:#fff}
+  .login-card .panel h2{margin:0 0 8px}
+  .login-card .aside{width:320px;background:linear-gradient(180deg,#5850ff,#6c63ff);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px}
+  .login-card input{width:100%;padding:10px;border-radius:8px;border:1px solid #eee;margin-bottom:12px}
+  .btn-accent{background:var(--accent);color:#fff;padding:10px 18px;border-radius:10px;border:none}
+  @media(max-width:800px){.login-card{flex-direction:column}.login-card .aside{width:100%}}
+</style>
+{% endblock %}
+
+{% block content %}
+{% block header %}{% endblock %}
+  <div class="login-wrap">
+    <div class="card login-card">
+      <div class="panel">
+        <h2>Customer Purchase System</h2>
+        <p style="color:var(--muted);margin-top:6px">Welcome back — sign in to continue</p>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div style="margin-top:12px;color:#a11">{{ messages[0] }}</div>
+          {% endif %}
+        {% endwith %}
+
+        <form method="post" action="/login" style="margin-top:18px;max-width:380px">
+          <label>Username</label>
+          <input name="username" placeholder="username" required>
+          <label>Password</label>
+          <input name="password" type="password" placeholder="password" required>
+          <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+            <button class="btn-accent" type="submit">Sign in</button>
+            <a href="/register">Register</a>
+          </div>
+        </form>
+      </div>
+
+      <div class="aside">
+        <h1 style="margin:0 0 6px">Hello, Welcome!</h1>
+        <p style="opacity:0.95">Don't have an account?</p>
+        <a href="/register" style="border:1px solid rgba(255,255,255,0.4);padding:8px 12px;border-radius:10px;color:#fff;text-decoration:none;margin-top:8px">Register</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload CSV — Customer Purchase System{% endblock %}
+
+{% block styles %}
+<style>
+	.upload-wrap{max-width:820px;margin:0 auto;padding:28px}
+	.drop{border:2px dashed rgba(108,99,255,0.18);border-radius:10px;padding:32px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer}
+	.drop.dragover{background:linear-gradient(180deg,rgba(108,99,255,0.04),rgba(108,99,255,0.02));border-color:var(--accent)}
+	.drop .icon{width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg,var(--accent),#8c83ff);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+	.controls{display:flex;gap:12px;align-items:center;margin-top:18px}
+	.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;border:none;font-weight:600;cursor:pointer}
+	.btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(108,99,255,0.18)}
+	input[type=file]{display:none}
+</style>
+{% endblock %}
+
+{% block content %}
+	<div class="upload-wrap">
+		<div class="card">
+			<h2 style="margin-top:0">Upload CSV</h2>
+			<p style="color:var(--muted)">Upload a CSV file with purchase rows (name,age,product,amount)</p>
+
+			{% with messages = get_flashed_messages() %}
+				{% if messages %}
+					<div style="margin:8px 0;color:#a11">{{ messages[0] }}</div>
+				{% endif %}
+			{% endwith %}
+
+			<form method="post" enctype="multipart/form-data" id="uploadForm">
+				<label for="fileInput" class="drop" id="dropArea">
+					<div class="icon">CSV</div>
+					<div class="filename" id="filename">Choose or drop a file</div>
+					<small>Drag and drop a CSV file here, or click to choose</small>
+				</label>
+				<input id="fileInput" name="file" type="file" accept=".csv">
+
+				<div class="controls">
+					<button id="uploadBtn" class="btn" type="submit" disabled>Upload</button>
+					<button id="chooseBtn" type="button" class="btn ghost">Choose file</button>
+				</div>
+			</form>
+		</div>
+	</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+	const drop = document.getElementById('dropArea');
+	const fileInput = document.getElementById('fileInput');
+	const filename = document.getElementById('filename');
+	const uploadBtn = document.getElementById('uploadBtn');
+	const chooseBtn = document.getElementById('chooseBtn');
+
+	chooseBtn.addEventListener('click', () => fileInput.click());
+
+	;['dragenter','dragover'].forEach(ev => {
+		drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('dragover'); });
+	});
+	;['dragleave','drop'].forEach(ev => {
+		drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('dragover'); });
+	});
+
+	drop.addEventListener('drop', e => {
+		const dt = e.dataTransfer;
+		if (dt && dt.files && dt.files.length) {
+			fileInput.files = dt.files;
+			const f = fileInput.files[0];
+			filename.textContent = f.name;
+			uploadBtn.disabled = false;
+		}
+	});
+
+	fileInput.addEventListener('change', () => {
+		if (fileInput.files.length) {
+			filename.textContent = fileInput.files[0].name;
+			uploadBtn.disabled = false;
+		}
+	});
+</script>
+{% endblock %}
